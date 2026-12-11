@@ -48,3 +48,14 @@ jobs:
         with:
           working_directory: "ansible_iac"
           args: "setup_env.yml"
+
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose file
+        run: |
+          cd monitoring
+          docker compose config
